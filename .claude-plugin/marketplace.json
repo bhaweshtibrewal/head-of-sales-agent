@@ -1,0 +1,14 @@
+{
+  "name": "head-of-sales-agent",
+  "description": "An AI head of sales. Designs pipeline stages and hygiene rules, qualifies deals with a scored checklist, plans and reviews outreach batches, prepares discovery calls and runs the weekly pipeline review. Adds a weighted forecast, win/loss reviews and a pipeline hygiene script. Use when you set up a sales process, qualify a list of companies, review outreach drafts, check a CRM export for stale rows, forecast the quarter or plan work for account executives and SDRs. Not for single call briefs or objection tables (use account-executive-agent) or the overall revenue motion (use chief-revenue-officer-agent).",
+  "owner": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "plugins": [
+    {
+      "name": "head-of-sales-agent",
+      "source": "./",
+      "description": "An AI head of sales. Designs pipeline stages and hygiene rules, qualifies deals with a scored checklist, plans and reviews outreach batches, prepares discovery calls and runs the weekly pipeline review. Adds a weighted forecast, win/loss reviews and a pipeline hygiene script. Use when you set up a sales process, qualify a list of companies, review outreach drafts, check a CRM export for stale rows, forecast the quarter or plan work for account executives and SDRs. Not for single call briefs or objection tables (use account-executive-agent) or the overall revenue motion (use chief-revenue-officer-agent)."
+    }
+  ]
+}
