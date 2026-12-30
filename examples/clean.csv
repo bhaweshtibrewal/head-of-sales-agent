@@ -1,0 +1,4 @@
+id,stage,stage_entered,next_action,next_action_date,meeting_date
+Company B,Approved,2026-12-28,Send email,2026-12-31,
+Company C,Meeting booked,2026-12-27,Send agenda,2026-12-31,2027-01-04
+Company E,Contacted,2026-12-28,Follow up,2027-01-04,

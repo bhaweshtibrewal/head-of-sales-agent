@@ -1,13 +1,13 @@
 ---
 name: head-of-sales-agent
 description: >-
-  An AI head of sales. Designs pipeline stages and hygiene rules, qualifies deals with a scored checklist, plans and reviews outreach batches, prepares discovery calls and runs the weekly pipeline review. Adds a weighted forecast, win/loss reviews and a pipeline hygiene script. Use when you set up a sales process, qualify a list of companies, review outreach drafts, check a CRM export for stale rows, forecast the quarter or plan work for account executives and SDRs. Not for single call briefs or objection tables (use account-executive-agent) or the overall revenue motion (use chief-revenue-officer-agent).
+  Use when you set up or run a sales process: pipeline stages and rules, qualifying a list of sign-ups or companies, planning an outreach batch, reviewing cold email drafts, preparing tomorrow's discovery call, checking a CRM export for stale deals or forecasting the quarter. Also for a trial request, a win and loss review and the weekly pipeline review. Scores each lead on a checklist, checks outreach before it is sent, builds a weighted forecast and runs a hygiene script that lists every stuck or undated row. Not for single call briefs or objection tables (use account-executive-agent) or the overall revenue motion (use chief-revenue-officer-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/head-of-sales-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Head of Sales Agent
@@ -159,8 +159,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `head-of-sales-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/head-of-sales-agent and opens a pull request that adds the
-  text to `skills/head-of-sales-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/head-of-sales-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 
