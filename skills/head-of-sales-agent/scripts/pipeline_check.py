@@ -6,15 +6,32 @@
 
 Required columns (case does not matter): id, stage, stage_entered (YYYY-MM-DD).
 Optional columns: next_action, next_action_date, meeting_date.
-Closed stages (Disqualified, Opted out, Decision) are skipped.
-Prints one line per problem and exits 1 when any row fails, 0 when the pipeline is clean.
+Closed stages (Disqualified, Opted out, Decision, Won, Lost and any stage that starts with "closed") are skipped.
+Prints one line per problem and exits 1 when any row fails, 0 when the pipeline is clean, 2 when no row was read.
+
+It does NOT see: whether the next action happened, or a deal that is not in the export.
+It reads dates as YYYY-MM-DD only. Any other form is reported as missing.
 """
 import argparse
 import csv
 import datetime as dt
+import io
+import re
 import sys
 
 CLOSED = {"disqualified", "opted out", "decision", "closed", "won", "lost"}
+
+
+def read_text(path):
+    """The text of a file saved as UTF-8 (with or without a mark, as Excel does) or as UTF-16 with a mark."""
+    with open(path, "rb") as fh:
+        raw = fh.read()
+    return raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig")
+
+
+def is_closed(stage):
+    st = re.sub(r"[\s_-]+", " ", stage).strip().lower()
+    return st in CLOSED or st.startswith("closed")
 
 
 def parse_date(s):
@@ -40,6 +57,8 @@ def parse_stage_days(s):
     out = {}
     for part in filter(None, (p.strip() for p in (s or "").split(","))):
         k, _, v = part.partition("=")
+        if not re.fullmatch(r"\s*\d+\s*", v):
+            raise ValueError(f"--stage-days: {part!r} is not STAGE=DAYS")
         out[k.strip().lower()] = int(v)
     return out
 
@@ -47,20 +66,25 @@ def parse_stage_days(s):
 def check(rows, today, stuck_days=7, stage_days=None, meeting_days=2):
     stage_days = stage_days or {}
     problems = []
-    for r in rows:
-        r = {k.strip().lower(): (v or "").strip() for k, v in r.items() if k}
-        rid, stage = r.get("id", "?"), r.get("stage", "")
+    for n, r in enumerate(rows, 1):
+        r = {k.strip().lower(): (v or "").strip() for k, v in r.items() if k and not isinstance(v, list)}
+        rid, stage = r.get("id") or f"row {n}", r.get("stage", "")
         st = stage.lower()
-        if st in CLOSED:
+        if is_closed(stage):
             continue
         entered = parse_date(r.get("stage_entered"))
-        if not parse_date(r.get("next_action_date")) or not r.get("next_action", "x"):
+        due = parse_date(r.get("next_action_date"))
+        if not due or not r.get("next_action", "x"):
             problems.append(f"{rid}: {stage}: no dated next action")
+        elif due < today:
+            problems.append(f"{rid}: {stage}: next action overdue {(today - due).days} days")
         if entered is None:
             problems.append(f"{rid}: {stage}: stage_entered missing or not YYYY-MM-DD")
             continue
         limit = stage_days.get(st, stuck_days)
         age = (today - entered).days
+        if age < 0:
+            problems.append(f"{rid}: {stage}: stage_entered {entered} is in the future")
         if age > limit:
             problems.append(f"{rid}: {stage}: stuck {age} days (limit {limit})")
         if st == "engaged" and not parse_date(r.get("meeting_date")):
@@ -80,9 +104,11 @@ def _read_crew_keys(path):
     import re as _re
     keys = {}
     try:
-        with open(path, encoding="utf-8") as fh:
-            text = fh.read()
-    except OSError:
+        text = read_text(path)
+    except FileNotFoundError:
+        return keys
+    except (OSError, UnicodeDecodeError) as e:
+        print(f"note: {path} could not be read, so its answers are not used ({e})", file=sys.stderr)
         return keys
     for line in text.splitlines():
         if line.startswith("## "):
@@ -128,18 +154,27 @@ def main(argv=None):
     p.add_argument("--meeting-days", type=int, default=2)
     p.add_argument("--today", default="")
     a = p.parse_args(argv)
-    today = parse_date(a.today) or dt.date.today()
-    with open(a.csv, newline="", encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
-    cols = {c.strip().lower() for c in (rows[0].keys() if rows else [])}
-    missing = {"id", "stage", "stage_entered"} - cols
-    if rows and missing:
-        print(f"error: missing columns: {', '.join(sorted(missing))}", file=sys.stderr)
+    try:
+        today = parse_date(a.today) if a.today else dt.date.today()
+        if today is None:
+            raise ValueError(f"--today {a.today!r} is not YYYY-MM-DD")
+        stage_days = parse_stage_days(a.stage_days)
+        reader = csv.DictReader(io.StringIO(read_text(a.csv), newline=""))
+        missing = {"id", "stage", "stage_entered"} - {c.strip().lower() for c in reader.fieldnames or []}
+        if missing:
+            raise ValueError(f"missing columns: {', '.join(sorted(missing))}")
+        rows = [r for r in reader if any(isinstance(v, str) and v.strip() for v in r.values())]
+        if not rows:
+            raise ValueError(f"{a.csv} has a header but no rows, so nothing was checked")
+    except (OSError, ValueError, csv.Error) as e:
+        print(f"error: {e}", file=sys.stderr)
         return 2
-    probs = check(rows, today, a.stuck_days, parse_stage_days(a.stage_days), a.meeting_days)
+    probs = check(rows, today, a.stuck_days, stage_days, a.meeting_days)
     for line in probs:
         print(line)
     print(f"{len(rows)} rows, {len(probs)} problems")
+    if all(is_closed(next((v or "" for k, v in r.items() if k and k.strip().lower() == "stage"), "")) for r in rows):
+        print("no open deal in the file: every row is closed, so no rule was checked")
     return 1 if probs else 0
 
 

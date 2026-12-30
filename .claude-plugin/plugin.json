@@ -1,7 +1,7 @@
 {
   "name": "head-of-sales-agent",
   "description": "Use when you set up or run a sales process: pipeline stages and rules, qualifying a list of sign-ups or companies, planning an outreach batch, reviewing cold email drafts, preparing tomorrow's discovery call, checking a CRM export for stale deals or forecasting the quarter. Also for a trial request, a win and loss review and the weekly pipeline review. Scores each lead on a checklist, checks outreach before it is sent, builds a weighted forecast and runs a hygiene script that lists every stuck or undated row. Not for single call briefs or objection tables (use account-executive-agent) or the overall revenue motion (use chief-revenue-officer-agent).",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "author": {
     "name": "Bhawesh Tibrewal"
   },

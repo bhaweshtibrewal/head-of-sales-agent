@@ -1,6 +1,6 @@
 id,stage,stage_entered,next_action,next_action_date,meeting_date
 Company A,Draft written,2026-12-01,,,
-Company B,Approved,2026-12-20,Send email,2026-12-22,
-Company C,Meeting booked,2026-12-18,Send agenda,2026-12-29,2026-12-31
+Company B,Approved,2026-12-20,Send email,2026-12-31,
+Company C,Meeting booked,2026-12-18,Send agenda,2026-12-31,2026-12-31
 Company D,Disqualified,2026-11-01,,,
 Company E,Contacted,2026-12-28,Follow up,2027-01-04,

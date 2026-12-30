@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/head-of-sales-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # Head of Sales Agent
@@ -173,6 +173,8 @@ paths or secrets.
 - `references/forecast-and-win-loss.md`: weighted pipeline, commit and best case, the win/loss template.
 - `references/worked-example.md`: one invented weekly review from export to hand-back.
 - `scripts/pipeline_check.py`: hygiene check on a CRM CSV export.
+  It does not see whether the next action happened, or a deal that is not in the export.
+  It reads dates as YYYY-MM-DD only. Any other form is reported as missing.
 
 Keep this file under 500 lines. Put long detail in `references/` next to it and load it only when a step needs it.
 

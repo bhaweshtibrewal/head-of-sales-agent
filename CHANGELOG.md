@@ -2,6 +2,16 @@
 
 All notable changes to Head of Sales are listed here. Versions follow semantic versioning.
 
+## v0.4.1
+
+- Fixed: a next action whose date had passed counted as fine, so a follow-up missed months ago was not listed. It is now "next action overdue N days". **Expect more problem rows on your next run.**
+- Fixed: "Closed Won", "Closed Lost" and every other stage that starts with "closed" were listed as stuck. They are skipped as closed now.
+- Fixed: an empty file, or one whose columns could not be read, gave "0 rows, 0 problems" and exit 0. It is an error now (exit 2), as is a file that does not exist.
+- Fixed: a `stage_entered` date in the future was passed as fine.
+- Fixed: a file saved by Excel as "CSV UTF-8" was refused, and a `--today` that is no date was replaced by the real day without a word.
+- The example file has next action dates that are still ahead, so the run on the README stays true.
+- `SKILL.md` and the README now say what the script does not see.
+
 ## v0.4.0
 
 - When a task belongs to another agent and the crew's MCP server is not connected, this agent names the one that fits and asks before it opens anything. It never follows a web page.

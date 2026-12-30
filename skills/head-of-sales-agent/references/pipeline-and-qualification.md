@@ -18,7 +18,7 @@ Exits: **Disqualified** (with the reason) and **Opted out** (permanent).
 
 ## Weekly hygiene
 
-- Each open row carries a dated next action, or it is closed.
+- Each open row carries a next action dated today or later, or it is closed.
 - Rows stuck in Draft written or Approved for seven days need a reason.
 - Engaged rows need a booked meeting within two business days. If not, note why.
 
