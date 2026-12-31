@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.1" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/head-of-sales-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/head-of-sales-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -19,9 +19,28 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Head of Sales Agent** is a free, open-source AI agent skill. It sets pipeline stages and hygiene, qualifies companies with a scored checklist, plans outreach batches of five and reviews every draft before a person sends it. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Head of Sales Agent** is a free, open-source AI agent skill. It says if your deals will reach the target, judged by your own won and lost deals, which ones to work on first and which to let go. It also checks the pipeline for missing next steps, qualifies sign-ups and reviews cold email drafts. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+<h3>Will you make the target? From your own deals</h3>
+
+Part of a captured run of `will_i_make_it.py` on 33 invented deals. The founder had 14,700 in the pipeline and needed 8,000:
+
+```text
+$ python3 will_i_make_it.py deals.csv --target 8000 --by 2027-03-31 --today 2026-12-31
+YOUR OWN HISTORY: deals you won took 18 to 61 days, half of them 33 or less, 9 in 10 within 61.
+
+  LET GO or ask for a clear yes or no: Company I (183 days), Company Q (138 days), Company U (108 days).
+  No deal this old was ever won: 6,700 counts as 0.
+
+BY 2027-03-31 WITH ONLY THESE DEALS: about 3,129.
+  Chance to reach 8,000: under 1 in 100.
+
+  You need about 13 new conversations before 2027-02-26: 1.6 a week. Until now you started 1.1 a week.
+```
+
+No stage percentages from a book. With fewer than 10 closed deals it says that it cannot tell.
 
 <h3>A deal with no next step is named</h3>
 
@@ -62,6 +81,7 @@ The buyer's own words from a lost deal go into the qualification questions for t
 
 The Head of Sales agent plans and reviews the sales work. It never contacts a buyer itself.
 
+0. **Will you make it.** Chance, bad case, deals to let go and the pace you need, from your own won and lost deals (`scripts/will_i_make_it.py`).
 1. **Pipeline stages and hygiene.** Entry rules per stage and weekly rules.
 2. **Hygiene script.** `pipeline_check.py` reads a CRM CSV export and lists rows with no dated next action, rows
    stuck too long and engaged rows with no meeting.
@@ -82,13 +102,17 @@ wrapped. To repeat them:
 ```bash
 git clone https://github.com/bhaweshtibrewal/head-of-sales-agent
 cd head-of-sales-agent/examples
+python3 ../skills/head-of-sales-agent/scripts/will_i_make_it.py deals.csv --target 8000 --by 2027-03-31 --today 2026-12-31
 python3 ../skills/head-of-sales-agent/scripts/pipeline_check.py pipeline.csv --today 2026-12-30 --stage-days "Draft written=7,Approved=7"
 python3 ../skills/head-of-sales-agent/scripts/pipeline_check.py clean.csv --today 2026-12-30 --stage-days "Draft written=7,Approved=7"
 ```
 
 </details>
 
-## What the script does not see
+## What the scripts do not see
+
+`will_i_make_it.py`: It does not see what a buyer said yesterday, a discount, a new competitor or a season.
+It needs 10 closed deals with 3 won before it gives a chance.
 
 `pipeline_check.py`: It does not see whether the next action happened, or a deal that is not in the export.
 It reads dates as YYYY-MM-DD only. Any other form is reported as missing.
@@ -122,10 +146,9 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 ## First run
 
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/head-of-sales-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It finds your deal export and stage names, then asks after how many quiet days a deal counts as stuck. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
-variable names.
+The skill works first and sets up later. It asks for the deal list, a target and a date. After the first result it can save your answers
+in `.crew/head-of-sales-agent.md`, next to `.crew/profile.md` (shared by every crew member), when you agree. Say "reconfigure" later to
+change them. No secrets are stored, only environment variable names.
 
 ## How it works
 
@@ -138,12 +161,12 @@ variable names.
 
 From `SKILL.md`, word for word:
 
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers, customers or results.
-- A human sends all messages and runs all calls. You prepare.
-- Never promise a feature, a ship date, a price, a usage cap or a certification.
-- Every product claim in a draft must come from the approved claims list and be true today.
+- Never invent a number, a customer or a reply. A stage percentage from a book is not a forecast.
+- The user sends all messages and runs all calls.
+- Never promise a feature, a date, a price or a certificate that the user has not confirmed.
+- Buyers appear by company or id. No personal data in notes.
+- Every cold message has a way to opt out and a no is final. Local rules for cold outreach apply: a professional checks them.
+- Bad news first. Short, plain sentences.
 
 </details>
 
@@ -215,7 +238,7 @@ Helper scripts run only where the agent can run code. The Gemini app and the Cla
 
 ### What is Head of Sales Agent?
 
-Head of Sales Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It sets pipeline stages and hygiene, qualifies companies with a scored checklist, plans outreach batches of five and reviews every draft before a person sends it.
+Head of Sales Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It says if your deals will reach the target, judged by your own won and lost deals, which ones to work on first and which to let go. It also checks the pipeline for missing next steps, qualifies sign-ups and reviews cold email drafts.
 
 ### Is Head of Sales Agent a Claude skill?
 

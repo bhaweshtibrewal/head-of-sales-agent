@@ -1,6 +1,6 @@
 {
   "name": "head-of-sales-agent",
-  "description": "Use when you set up or run a sales process: pipeline stages and rules, qualifying a list of sign-ups or companies, planning an outreach batch, reviewing cold email drafts, preparing tomorrow's discovery call, checking a CRM export for stale deals or forecasting the quarter. Also for a trial request, a win and loss review and the weekly pipeline review. Scores each lead on a checklist, checks outreach before it is sent, builds a weighted forecast and runs a hygiene script that lists every stuck or undated row. Not for single call briefs or objection tables (use account-executive-agent) or the overall revenue motion (use chief-revenue-officer-agent).",
+  "description": "Use when you want to know if your deals will reach a sales target and which one to work on first: a sales forecast from your own won and lost deals, which deals are dead, how many new conversations a week you need, setting pipeline stages, a weekly pipeline review, checking a CRM export for stale deals, qualifying sign-ups against a scorecard, planning an outreach batch, reviewing cold email drafts, preparing discovery calls or learning why deals were won or lost. Reads a CRM export or a simple sheet with scripts that find stuck deals and deals with no next step. For a founder who sells alone or a small sales team. Contacts no buyer itself. Not for one deal's call brief or price talk (use account-executive-agent) or which new accounts to write to (use chief-revenue-officer-agent).",
   "owner": {
     "name": "Bhawesh Tibrewal"
   },
@@ -8,7 +8,7 @@
     {
       "name": "head-of-sales-agent",
       "source": "./",
-      "description": "Use when you set up or run a sales process: pipeline stages and rules, qualifying a list of sign-ups or companies, planning an outreach batch, reviewing cold email drafts, preparing tomorrow's discovery call, checking a CRM export for stale deals or forecasting the quarter. Also for a trial request, a win and loss review and the weekly pipeline review. Scores each lead on a checklist, checks outreach before it is sent, builds a weighted forecast and runs a hygiene script that lists every stuck or undated row. Not for single call briefs or objection tables (use account-executive-agent) or the overall revenue motion (use chief-revenue-officer-agent)."
+      "description": "Use when you want to know if your deals will reach a sales target and which one to work on first: a sales forecast from your own won and lost deals, which deals are dead, how many new conversations a week you need, setting pipeline stages, a weekly pipeline review, checking a CRM export for stale deals, qualifying sign-ups against a scorecard, planning an outreach batch, reviewing cold email drafts, preparing discovery calls or learning why deals were won or lost. Reads a CRM export or a simple sheet with scripts that find stuck deals and deals with no next step. For a founder who sells alone or a small sales team. Contacts no buyer itself. Not for one deal's call brief or price talk (use account-executive-agent) or which new accounts to write to (use chief-revenue-officer-agent)."
     }
   ]
 }

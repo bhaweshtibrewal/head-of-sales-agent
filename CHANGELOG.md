@@ -2,6 +2,13 @@
 
 All notable changes to Head of Sales are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New: `scripts/will_i_make_it.py` tells if the open deals reach a target by a date. It judges each deal by your own deals that were as old, counts a deal older than any you ever won as nothing, gives the chance, the bad case and the new conversations a week you need. Under 10 closed deals it gives no chance.
+- New: `references/founder-selling.md` is an hour a week for one person with five messages.
+- Changed: a founder who sells alone is the default. Weekly reviews, batches and trial starts for a team moved to the references. `SKILL.md` is shorter.
+- The worked example starts with one founder and 33 deals. The small team's review follows.
+
 ## v0.4.1
 
 - Fixed: a next action whose date had passed counted as fine, so a follow-up missed months ago was not listed. It is now "next action overdue N days". **Expect more problem rows on your next run.**

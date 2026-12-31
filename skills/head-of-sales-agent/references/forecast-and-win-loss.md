@@ -1,6 +1,10 @@
 # Forecast and win/loss review
 
+The forecast from your own deals is `scripts/will_i_make_it.py`. This page is for a team whose manager wants stage lines.
+
 ## Weighted pipeline
+
+The chances below are our starting guesses, not measured. Your own deals beat them.
 
 Give each open stage a chance of closing. Start with the defaults below, then replace them with your own close rates
 once you have about 20 closed deals per stage. Label which numbers are defaults.
