@@ -23,25 +23,6 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-<h3>Will you make the target? From your own deals</h3>
-
-Part of a captured run of `will_i_make_it.py` on 33 invented deals. The founder had 14,700 in the pipeline and needed 8,000:
-
-```text
-$ python3 will_i_make_it.py deals.csv --target 8000 --by 2027-03-31 --today 2026-12-31
-YOUR OWN HISTORY: deals you won took 18 to 61 days, half of them 33 or less, 9 in 10 within 61.
-
-  LET GO or ask for a clear yes or no: Company I (183 days), Company Q (138 days), Company U (108 days).
-  No deal this old was ever won: 6,700 counts as 0.
-
-BY 2027-03-31 WITH ONLY THESE DEALS: about 3,129.
-  Chance to reach 8,000: under 1 in 100.
-
-  You need about 13 new conversations before 2027-02-26: 1.6 a week. Until now you started 1.1 a week.
-```
-
-No stage percentages from a book. With fewer than 10 closed deals it says that it cannot tell.
-
 <h3>A deal with no next step is named</h3>
 
 <img align="right" src="assets/row-1.svg" alt="A deal with no next step is named: a captured run" width="470">
@@ -78,6 +59,25 @@ The buyer's own words from a lost deal go into the qualification questions for t
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
+
+### Will you make the target? From your own deals
+
+Part of a captured run of `will_i_make_it.py` on 33 invented deals. The founder had 14,700 in the pipeline and needed 8,000:
+
+```text
+$ python3 will_i_make_it.py deals.csv --target 8000 --by 2027-03-31 --today 2026-12-31
+YOUR OWN HISTORY: deals you won took 18 to 61 days, half of them 33 or less, 9 in 10 within 61.
+
+  LET GO or ask for a clear yes or no: Company I (183 days), Company Q (138 days), Company U (108 days).
+  No deal this old was ever won: 6,700 counts as 0.
+
+BY 2027-03-31 WITH ONLY THESE DEALS: about 3,129.
+  Chance to reach 8,000: under 1 in 100.
+
+  You need about 13 new conversations before 2027-02-26: 1.6 a week. Until now you started 1.1 a week.
+```
+
+No stage percentages from a book. With fewer than 10 closed deals it says that it cannot tell.
 
 The Head of Sales agent plans and reviews the sales work. It never contacts a buyer itself.
 
