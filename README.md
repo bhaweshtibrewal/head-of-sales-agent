@@ -5,13 +5,13 @@
   <img src="assets/header-light.png" alt="Head of Sales Agent: Will you make the target? An answer from your own closed deals. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
-# Head of Sales Agent: AI sales manager agent
+# Head of Sales: find out if your deals can reach your sales target
+
+AI sales manager agent: an AI agent skill for Claude, ChatGPT and Gemini. Works in Claude Code, Codex, Cursor and GitHub Copilot too.
 
 <h3>Will you make the target? An answer from your own closed deals.</h3>
 
-Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
-
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/head-of-sales-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.1" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/head-of-sales-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -341,6 +341,17 @@ It needs 10 closed deals with 3 won before it gives a chance.
 It reads dates as YYYY-MM-DD only. Any other form is reported as missing.
 
 </details>
+
+## Make this agent better
+
+Did it get something wrong? You can help from your browser. No terminal and no setup.
+
+- **Tell us what went wrong:** [open the form](https://github.com/bhaweshtibrewal/head-of-sales-agent/issues/new?template=agent-got-it-wrong.yml&agent=Head%20of%20Sales%20Agent). It asks three things: what you asked, what came back and what you expected.
+- **Fix the words yourself:** [open this agent's text](https://github.com/bhaweshtibrewal/head-of-sales-agent/edit/main/skills/head-of-sales-agent/SKILL.md), change it and press the green button. GitHub makes
+  your own copy and the pull request.
+- **Suggest an agent we do not have:** [open the form](https://github.com/bhaweshtibrewal/ai-agents/issues/new?template=request-an-agent.yml).
+
+Every report gets an answer or a fix within 15 days. [How it works, in one page](https://github.com/bhaweshtibrewal/ai-agents/blob/main/CONTRIBUTING.md).
 
 ## About the maker
 
