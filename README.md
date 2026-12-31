@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Head of Sales Agent: Pipeline stages, scored qualification and reviewed outreach. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Head of Sales Agent: Will you make the target? An answer from your own closed deals. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Head of Sales Agent: AI sales manager agent
 
-<h3>Find the deals gone quiet in your CRM export before Monday's pipeline review.</h3>
+<h3>Will you make the target? An answer from your own closed deals.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of pipeline_check.py: a CRM export shows a deal with no next action and three stuck stages, then a clean export passes." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of will_i_make_it.py on 33 invented deals: the open ones count for about 3,129 of the 8,000 target, so 13 new talks are needed." width="100%"></picture></p>
 
 </div>
 
@@ -31,31 +31,23 @@ Any open row without a dated next action is listed with the stage it is stuck in
 
 <br clear="all">
 
-<h3>Stage limits are yours</h3>
+<h3>Where your won deals came from</h3>
 
-<img align="right" src="assets/row-2.svg" alt="Stage limits are yours: a captured run" width="470">
+<img align="right" src="assets/row-2.svg" alt="Where your won deals came from: a captured run" width="470">
 
-Set how many days each stage may wait. Closed deals are skipped, so only live ones are flagged.
-
-<br clear="all">
-
-<h3>A forecast with its commit line</h3>
-
-<img align="right" src="assets/row-3.svg" alt="A forecast with its commit line: quoted from the worked example" width="470">
-
-It gives a commit count, a best case and a weighted total, in deal counts when you set no prices.
+It counts wins by source, so you stop where nothing has come back.
 
 <br clear="all">
 
-<h3>A lost deal changes the questions</h3>
+<h3>A way to let a deal go</h3>
 
-<img align="right" src="assets/row-4.svg" alt="A lost deal changes the questions: quoted from the worked example" width="470">
+<img align="right" src="assets/row-3.svg" alt="A way to let a deal go: quoted from the worked example" width="470">
 
-The buyer's own words from a lost deal go into the qualification questions for the next one.
+The message for a deal older than any you ever won.
 
 <br clear="all">
 
-**What it won't do:** single call briefs or objection tables (use the [Account Executive Agent](https://github.com/bhaweshtibrewal/account-executive-agent)) or the overall revenue motion (use the [Chief Revenue Officer Agent](https://github.com/bhaweshtibrewal/chief-revenue-officer-agent)).
+**What it won't do:** one deal's call brief or price talk (use the [Account Executive Agent](https://github.com/bhaweshtibrewal/account-executive-agent)) or which new accounts to write to (use the [Chief Revenue Officer Agent](https://github.com/bhaweshtibrewal/chief-revenue-officer-agent)).
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
@@ -102,20 +94,12 @@ wrapped. To repeat them:
 ```bash
 git clone https://github.com/bhaweshtibrewal/head-of-sales-agent
 cd head-of-sales-agent/examples
-python3 ../skills/head-of-sales-agent/scripts/will_i_make_it.py deals.csv --target 8000 --by 2027-03-31 --today 2026-12-31
+python3 ../skills/head-of-sales-agent/scripts/will_i_make_it.py deals.csv --target 8000 --by 2027-03-31 --today 2026-12-31 | grep -E "HISTORY|LET GO|BY 20|Chance|THE GAP|You need"
 python3 ../skills/head-of-sales-agent/scripts/pipeline_check.py pipeline.csv --today 2026-12-30 --stage-days "Draft written=7,Approved=7"
-python3 ../skills/head-of-sales-agent/scripts/pipeline_check.py clean.csv --today 2026-12-30 --stage-days "Draft written=7,Approved=7"
+python3 ../skills/head-of-sales-agent/scripts/will_i_make_it.py deals.csv --target 8000 --by 2027-03-31 --today 2026-12-31 | grep -A 1 "CAME FROM"
 ```
 
 </details>
-
-## What the scripts do not see
-
-`will_i_make_it.py`: It does not see what a buyer said yesterday, a discount, a new competitor or a season.
-It needs 10 closed deals with 3 won before it gives a chance.
-
-`pipeline_check.py`: It does not see whether the next action happened, or a deal that is not in the export.
-It reads dates as YYYY-MM-DD only. Any other form is reported as missing.
 
 ## Quick install
 
@@ -342,6 +326,19 @@ pip install skills-ref && agentskills validate skills/head-of-sales-agent   # th
 
 In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words themselves, one per line) and the
 allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
+
+</details>
+
+<details>
+<summary><b>More</b></summary>
+
+## What the scripts do not see
+
+`will_i_make_it.py`: It does not see what a buyer said yesterday, a discount, a new competitor or a season.
+It needs 10 closed deals with 3 won before it gives a chance.
+
+`pipeline_check.py`: It does not see whether the next action happened, or a deal that is not in the export.
+It reads dates as YYYY-MM-DD only. Any other form is reported as missing.
 
 </details>
 
