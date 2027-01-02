@@ -93,3 +93,11 @@ def test_example():
     with contextlib.redirect_stdout(out):
         code = w.main([str(ROOT / "examples/deals.csv"), "--target", "8000", "--by", "2027-03-31", "--today", "2026-12-31"])
     assert code == 0 and "6,700 counts as 0" in out.getvalue() and "about 13 new conversations" in out.getvalue(), out.getvalue()
+
+
+# Found in the script sweep of 2 January 2027. This failed before v0.5.3.
+def test_a_point_that_can_mean_thousands_is_not_read_as_a_decimal():
+    assert w.money("1.500") is None and w.money("12.000 EUR") is None and w.money("0.500") == 0.5 and w.money("1.50") == 1.5 and w.money("1.234.567") is None
+    code, out = run(HISTORY + "New,2026-12-21,trial,1.500,,\n")
+    assert code == 1 and "New: the value 1.500 cannot be read for sure" in out and "0 open" in out, out
+    assert run(HISTORY, target="6.000")[0] == 2

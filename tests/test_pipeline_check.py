@@ -101,3 +101,12 @@ def test_wrong_today_and_stage_days_are_errors():
     good = HEAD + "A,Sent,2026-01-14,call,2026-01-16\n"
     assert cli(good, "--today", "15/01/2026")[0] == 2
     assert cli(good, "--stage-days", "Sent=soon")[0] == 2
+
+
+# Found in the script sweep of 2 January 2027. This failed before v0.5.3.
+def test_a_limit_for_a_stage_that_is_not_there_is_named():
+    text = HEAD + "A,Draft written,2026-01-01,call,2026-01-16\n"
+    code, out = cli(text, "--stage-days", "Draft writen=30,Sent=9", "--today", "2026-01-15")[:2]
+    assert code == 1 and "no open deal in the stage draft writen, sent" in out, out
+    code, out = cli(text, "--stage-days", "Draft written=30", "--today", "2026-01-15")[:2]
+    assert code == 0 and "no open deal in the stage" not in out, out

@@ -42,6 +42,8 @@ def money(value):
     text = re.sub(r"(?i)\b(?:usd|eur|gbp|inr|aud|cad|rs)\b\.?|[\s$€£₹']", "", value or "")
     if re.fullmatch(r"\d{1,3}(\.\d{3})+,\d{1,2}|\d+,\d{1,2}", text):
         text = text.replace(".", "").replace(",", ".")
+    elif re.fullmatch(r"[1-9]\d{0,2}\.\d{3}", text):
+        return None  # 1.500 is fifteen hundred in half of Europe and one and a half elsewhere
     elif re.fullmatch(r"\d{1,3}(,\d{2,3})*(\.\d+)?|\d+(\.\d+)?", text):
         text = text.replace(",", "")
     else:
@@ -130,7 +132,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     target = money(a.target)
     if not target:
-        fail(f"--target {a.target!r} is not a number above 0")
+        fail(f"--target {a.target!r} is not a number above 0, written like 6000 or 6,000.00")
     try:
         today, by = dt.date.fromisoformat(a.today) if a.today else dt.date.today(), dt.date.fromisoformat(a.by)
     except ValueError:
@@ -154,7 +156,7 @@ def main(argv=None):
         elif kind != "open" and (r["to"] is None or r["to"] < r["from"] or r["to"] > today):
             out.append(f"{name}: {kind}, but the day it closed is missing or cannot be right")
         elif kind != "lost" and not r["v"]:
-            out.append(f"{name}: no value. Not in the sums")
+            out.append(f"{name}: " + (f"the value {r['value']} cannot be read for sure. Write it like 1500 or 1,500.00" if r["value"] and r["v"] is None else "no value") + ". Not in the sums")
         elif not stage:
             out.append(f"{name}: no stage")
         else:

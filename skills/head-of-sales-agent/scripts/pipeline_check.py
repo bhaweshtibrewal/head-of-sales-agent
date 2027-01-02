@@ -173,6 +173,10 @@ def main(argv=None):
     for line in probs:
         print(line)
     print(f"{len(rows)} rows, {len(probs)} problems")
+    stages = {(v or "").strip().lower() for r in rows for k, v in r.items() if k and k.strip().lower() == "stage"}
+    unused = sorted(set(stage_days) - stages)
+    if unused:
+        print(f"no open deal in the stage {', '.join(unused)}, so that limit was not used. Is the name right?")
     if all(is_closed(next((v or "" for k, v in r.items() if k and k.strip().lower() == "stage"), "")) for r in rows):
         print("no open deal in the file: every row is closed, so no rule was checked")
     return 1 if probs else 0

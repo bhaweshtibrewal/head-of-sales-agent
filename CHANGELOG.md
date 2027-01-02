@@ -2,6 +2,12 @@
 
 All notable changes to Head of Sales are listed here. Versions follow semantic versioning.
 
+## v0.5.3
+
+- Fixed: `will_i_make_it.py` read a value such as "1.500" as one and a half. It can also mean fifteen hundred, so the deal is named now and
+  stays out of the sums.
+- Fixed: `pipeline_check.py --stage-days` with a stage name that is not in the file was ignored without a word. The name is shown now.
+
 ## v0.5.2
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.
