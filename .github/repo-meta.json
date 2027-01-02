@@ -1,5 +1,5 @@
 {
-  "description": "Head of Sales Agent: AI sales manager agent, a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It designs pipeline stages and hygiene rules, qualifies deals with a scored checklist, plans and reviews outreach batches, prepares discovery calls and runs the weekly pipeline review. Apache-2.0.",
+  "description": "Head of Sales Agent: AI sales manager agent, a free, open-source AI agent skill for any AI assistant or agent. It designs pipeline stages and hygiene rules, qualifies deals with a scored checklist, plans and reviews outreach batches, prepares discovery calls and runs the weekly pipeline review. Apache-2.0.",
   "homepage": "https://bhaweshtibrewal.com/ai-agents/head-of-sales-agent/",
   "topics": [
     "sales",
@@ -12,16 +12,13 @@
     "b2b-sales",
     "prospecting",
     "agent-skills",
-    "claude-skills",
-    "claude-code-skill",
     "open-source",
-    "codex-skills",
-    "chatgpt-skills",
-    "gemini-skills",
-    "cursor-skills",
-    "copilot-skills",
     "ai-agent-skills",
-    "xtarvrse"
+    "xtarvrse",
+    "ai-assistant",
+    "agent-skill",
+    "skill-md",
+    "ai-coding-agent"
   ],
   "social_preview": "assets/social-preview.png"
 }
