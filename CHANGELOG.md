@@ -2,6 +2,10 @@
 
 All notable changes to Head of Sales are listed here. Versions follow semantic versioning.
 
+## v0.5.4
+
+- Fixed: a saved answer from `.crew/` won over an option that you typed in its short form. Typing the start of an option now counts the same as typing it in full.
+
 ## v0.5.3
 
 - Fixed: `will_i_make_it.py` read a value such as "1.500" as one and a half. It can also mean fifteen hundred, so the deal is named now and

@@ -103,7 +103,7 @@ def test_wrong_today_and_stage_days_are_errors():
     assert cli(good, "--stage-days", "Sent=soon")[0] == 2
 
 
-# Found in the script sweep of 2 January 2027. This failed before v0.5.3.
+# Found in the script sweep of 2 January 2027. This failed before v0.5.4.
 def test_a_limit_for_a_stage_that_is_not_there_is_named():
     text = HEAD + "A,Draft written,2026-01-01,call,2026-01-16\n"
     code, out = cli(text, "--stage-days", "Draft writen=30,Sent=9", "--today", "2026-01-15")[:2]
